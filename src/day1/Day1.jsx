@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import './index.css'
 import classNames from 'classnames'
 
 const count1 = 1000
@@ -48,7 +47,7 @@ const style = {
 	fontSize: '30px'
 }
 
-function App() {
+export default function Day1() {
 	// useState是一个hook函数，返回一个数组，数组中有两个元素，第一个是状态值，第二个是修改状态值的方法
 	// 实现一个计数器
 	// count是状态值，setCount是修改状态值的方法，useState(0)表示初始值为0
@@ -120,10 +119,11 @@ function App() {
 				<span
 					className={classNames('nav-item', {
 						active: articleType === 1
-					})}>  classNames 用法 </span>
+					})}>
+					{' '}
+					classNames 用法{' '}
+				</span>
 			</div>
 		</div>
 	)
 }
-
-export default App

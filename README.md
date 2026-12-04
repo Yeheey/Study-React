@@ -1,70 +1,154 @@
-# Getting Started with Create React App
+# study-react
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React 学习项目，使用 [Vite](https://vite.dev/) 作为开发服务器和打包工具。
 
-## Available Scripts
+页面入口在 `http://localhost:5173/day1`。
 
-In the project directory, you can run:
+## 环境要求
 
-### `npm start`
+- [Node.js](https://nodejs.org/) 20 或更高版本（自带 npm）
+- 终端可以是 PowerShell、命令提示符或 VS Code / Cursor 集成终端
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+在项目根目录执行下面的命令，确认环境可用：
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+node -v
+npm -v
+```
 
-### `npm test`
+`node -v` 应显示 `v20` 或更高。
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 第一次启动
 
-### `npm run build`
+在项目根目录 `study-react` 下按顺序执行。
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. 安装依赖
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+这一步会读取 `package.json`，把 React、React Router 和 Vite 安装到 `node_modules`。只需要在第一次拉取项目，或 `package.json` 里的依赖发生变化之后再执行。
 
-### `npm run eject`
+安装完成后，目录里会出现 `node_modules` 和 `package-lock.json`。`node_modules` 不要提交到 Git。
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 2. 启动开发服务器
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run dev
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+`npm start` 和上面这条命令相同，也会启动 Vite：
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm start
+```
 
-## Learn More
+启动成功后，终端里会出现本地地址，默认是：
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```text
+http://localhost:5173/
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+配置里打开了 `server.open`，浏览器会自动打开学习页：
 
-### Code Splitting
+```text
+http://localhost:5173/day1
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+开发服务器会一直占着这个终端。改 `src` 里的代码后，页面会自动热更新，不用手动刷新，也不用重新执行启动命令。
 
-### Analyzing the Bundle Size
+要停掉服务器，在该终端按 `Ctrl + C`。
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### 3. 指定端口（可选）
 
-### Making a Progressive Web App
+5173 被占用时，可以临时换一个端口，例如 3000：
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm run dev -- --port 3000
+```
 
-### Advanced Configuration
+然后打开 `http://localhost:3000/day1`。
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+默认端口写在 `vite.config.js` 的 `server.port`。
 
-### Deployment
+## 命令说明
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+在项目根目录执行：
 
-### `npm run build` fails to minify
+| 命令 | 作用 |
+| --- | --- |
+| `npm install` | 安装 `package.json` 中的依赖 |
+| `npm run dev` | 启动 Vite 开发服务器，支持热更新 |
+| `npm start` | 与 `npm run dev` 相同 |
+| `npm run build` | 打包生产环境文件到 `dist` |
+| `npm run preview` | 在本地预览刚才打出来的 `dist` |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### 生产构建
+
+```bash
+npm run build
+```
+
+Vite 会把项目打包到 `dist` 目录，里面是可部署的静态文件。
+
+### 本地预览构建结果
+
+先构建，再预览：
+
+```bash
+npm run build
+npm run preview
+```
+
+预览地址一般是 `http://localhost:4173/`，学习页是 `http://localhost:4173/day1`。`preview` 只用来检查打包结果，日常改代码请用 `npm run dev`。
+
+## 项目结构
+
+```text
+study-react/
+├── index.html          Vite 的页面模板，入口脚本指向 src/index.jsx
+├── vite.config.js      Vite 配置（React 插件、端口、自动打开浏览器）
+├── package.json        依赖和 npm 脚本
+├── public/             不经过打包、原样提供的静态文件
+└── src/
+    ├── index.jsx       应用入口，把 App 挂到 #root
+    ├── App.jsx         路由
+    ├── index.css       全局样式
+    └── day1/Day1.jsx   第 1 天示例
+```
+
+新增页面时，在 `src` 下写组件，再在 `src/App.jsx` 里加一条 `Route`。
+
+## 常见问题
+
+**执行 `npm run dev` 提示找不到 `vite`**
+
+依赖还没装好。在项目根目录重新执行：
+
+```bash
+npm install
+npm run dev
+```
+
+**端口已被占用**
+
+换一个端口：
+
+```bash
+npm run dev -- --port 3000
+```
+
+**改了代码页面没有变化**
+
+确认改的是 `src` 下的文件，并且 `npm run dev` 的终端还在运行。仍不更新时，用 `Ctrl + C` 停掉服务器，再执行一次 `npm run dev`。
+
+**依赖装乱了或启动报模块找不到**
+
+在项目根目录删掉依赖后重装（PowerShell）：
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+npm install
+npm run dev
+```
