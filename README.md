@@ -70,7 +70,7 @@ npm run dev -- --port 3000
 
 然后打开 `http://localhost:3000/day1`。
 
-默认端口写在 `vite.config.js` 的 `server.port`。
+默认端口写在 `vite.config.ts` 的 `server.port`。
 
 ## 命令说明
 
@@ -81,7 +81,8 @@ npm run dev -- --port 3000
 | `npm install` | 安装 `package.json` 中的依赖 |
 | `npm run dev` | 启动 Vite 开发服务器，支持热更新 |
 | `npm start` | 与 `npm run dev` 相同 |
-| `npm run build` | 打包生产环境文件到 `dist` |
+| `npm run typecheck` | 用 TypeScript 检查类型，不生成文件 |
+| `npm run build` | 先做类型检查，再打包到 `dist` |
 | `npm run preview` | 在本地预览刚才打出来的 `dist` |
 
 ### 生产构建
@@ -90,7 +91,9 @@ npm run dev -- --port 3000
 npm run build
 ```
 
-Vite 会把项目打包到 `dist` 目录，里面是可部署的静态文件。
+这条命令会先执行 `tsc -b` 做类型检查，再由 Vite 把项目打包到 `dist` 目录。只想检查类型、不打包时，执行 `npm run typecheck`。
+
+现有页面仍然是 `.jsx`，可以直接运行。新建组件时把文件写成 `.tsx`，例如 `src/day3/Day3.tsx`，再在 `src/App.jsx` 里引入。类型配置在 `tsconfig.json`、`tsconfig.app.json` 和 `tsconfig.node.json`。
 
 ### 本地预览构建结果
 
@@ -108,7 +111,10 @@ npm run preview
 ```text
 study-react/
 ├── index.html          Vite 的页面模板，入口脚本指向 src/index.jsx
-├── vite.config.js      Vite 配置（React 插件、端口、自动打开浏览器）
+├── vite.config.ts      Vite 配置（React 插件、端口、自动打开浏览器）
+├── tsconfig.json       TypeScript 工程入口
+├── tsconfig.app.json   源码的类型检查配置
+├── tsconfig.node.json  vite.config.ts 的类型检查配置
 ├── package.json        依赖和 npm 脚本
 ├── public/             不经过打包、原样提供的静态文件
 └── src/
