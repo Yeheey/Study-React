@@ -1,4 +1,7 @@
 import { memo, useRef } from 'react'
+import { Card, Typography, Tag } from 'antd'
+
+const { Text } = Typography
 
 // 用 memo 包裹：只要 props 没变，父组件重新渲染时这个组件会被跳过
 const Son = memo(function Son({ name }) {
@@ -9,17 +12,16 @@ const Son = memo(function Son({ name }) {
 	console.log('Son 渲染了', renderTimes.current, '次')
 
 	return (
-		<div
-			style={{
-				marginTop: '12px',
-				padding: '12px',
-				background: '#f5f5f5',
-				borderRadius: '6px'
-			}}
-		>
-			<p>我是 Son 组件，收到 props.name = {name}</p>
-			<p>Son 实际渲染次数：{renderTimes.current}</p>
-		</div>
+		<Card size='small' title='Son 组件' style={{ marginTop: 16 }}>
+			<Text>
+				我是 Son 组件，收到 props.name = <Tag color='blue'>{name}</Tag>
+			</Text>
+			<div style={{ marginTop: 8 }}>
+				<Text type='secondary'>
+					Son 实际渲染次数：<Tag color='orange'>{renderTimes.current}</Tag>
+				</Text>
+			</div>
+		</Card>
 	)
 })
 

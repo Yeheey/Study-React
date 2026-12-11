@@ -1,7 +1,10 @@
 import { useSelector, useDispatch } from 'react-redux'
+import { Card, Button, Space, Typography, Divider, Tag } from 'antd'
 import { increment, decrement, addToNum } from '../store/modules/counterStore'
 import { fetchChannelList } from '../store/modules/channelStore'
 import { useEffect } from 'react'
+
+const { Text } = Typography
 
 export default function Day3() {
 	// 读取模块中的状态
@@ -11,33 +14,60 @@ export default function Day3() {
 	// 修改模块中的数据
 	const dispatch = useDispatch()
 	// useEffect 触发异步请求
-	useEffect(()=>{
+	useEffect(() => {
 		dispatch(fetchChannelList())
-	},[dispatch])
+	}, [dispatch])
 	return (
-		<div>
-			<h3>Day3. Redux Toolkit 示例</h3>
-			<button id='decrement' onClick={() => dispatch(decrement())}>
-				-
-			</button>
-			<span id='count'>{count}</span>
-			<button id='increment' onClick={() => dispatch(increment())}>
-				+
-			</button>
+		<Card title='Day3. Redux Toolkit 示例' style={{ margin: 16 }}>
+			<Space align='center' size='middle' wrap>
+				<Button id='decrement' onClick={() => dispatch(decrement())}>
+					-
+				</Button>
+				<span id='count'>
+					<Text strong style={{ fontSize: 20, margin: '0 8px' }}>
+						{count}
+					</Text>
+				</span>
+				<Button
+					id='increment'
+					type='primary'
+					onClick={() => dispatch(increment())}>
+					+
+				</Button>
 
-			{/* 提交action实现传参 */}
-			<button id='increment' onClick={() => dispatch(addToNum(10))}>
-				直接增加到10
-			</button>
+				{/* 提交action实现传参 */}
+				<Button id='increment' onClick={() => dispatch(addToNum(10))}>
+					直接增加到10
+				</Button>
+			</Space>
+
+			<Divider />
 
 			{/* 异步数据修改 */}
 			<div>
-				<ul>
-					{channelList.map(item => (
-						<li key={item.id}>{item.name}</li>
-					))}
-				</ul>
+				<Text type='secondary'>
+					异步数据修改（接口返回频道列表，共 {channelList.length} 个）
+				</Text>
+				<div
+					style={{
+						marginTop: 8,
+						maxWidth: 360,
+						maxHeight: 260,
+						overflowY: 'auto',
+						border: '1px solid #f0f0f0',
+						borderRadius: 6,
+						padding: 8
+					}}>
+					<Space orientation='vertical' size={4}>
+						{channelList.map(item => (
+							<Space key={item.id} size={6}>
+								<Tag color='blue'>{item.id}</Tag>
+								<Text>{item.name}</Text>
+							</Space>
+						))}
+					</Space>
+				</div>
 			</div>
-		</div>
+		</Card>
 	)
 }

@@ -1,9 +1,22 @@
+import { Card, Button, Typography, Tag } from 'antd'
+
+const { Text } = Typography
+
 export default function Son2({ count, onGetMsg2 }) {
 	const sonMsg = 'Hello, I am Son2'
 	return (
-		<div>
-			<p>Son2: {count}</p>
-			<button onClick={() => onGetMsg2(sonMsg)}>儿子2 ：Send Message</button>
-		</div>
+		<Card size='small' title='Son2' style={{ width: 240 }}>
+			<Text>
+				Son2: <Tag color='purple'>{count}</Tag>
+			</Text>
+			<Button
+				type='primary'
+				size='small'
+				block
+				style={{ marginTop: 8 }}
+				onClick={() => onGetMsg2(sonMsg)}>
+				儿子2 ：Send Message
+			</Button>
+		</Card>
 	)
 }

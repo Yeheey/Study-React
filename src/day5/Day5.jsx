@@ -1,4 +1,7 @@
 import { useReducer } from 'react'
+import { Card, Button, Space, Typography, Divider } from 'antd'
+
+const { Text } = Typography
 
 // 初始状态
 const initialState = { count: 0 }
@@ -25,21 +28,27 @@ export default function Day5() {
 	const [state, dispatch] = useReducer(reducer, initialState)
 
 	return (
-		<div>
-			<h3>Day5. useReducer 计数器</h3>
-			<button onClick={() => dispatch({ type: 'decrement' })}>-</button>
-			<span style={{ margin: '0 12px' }}>{state.count}</span>
-			<button onClick={() => dispatch({ type: 'increment' })}>+</button>
-			<button
-				style={{ marginLeft: '12px' }}
-				onClick={() => dispatch({ type: 'reset' })}>
-				重置
-			</button>
-			<button
-				style={{ marginLeft: '12px' }}
-				onClick={() => dispatch({ type: 'set', payload: 100 })}>
-				增加到100
-			</button>
-		</div>
+		<Card title='Day5. useReducer 计数器' style={{ margin: 16, maxWidth: 560 }}>
+			<Space align='center' size='middle' wrap>
+				<Button onClick={() => dispatch({ type: 'decrement' })}>-</Button>
+				<Text strong style={{ fontSize: 20, minWidth: 40, textAlign: 'center' }}>
+					{state.count}
+				</Text>
+				<Button type='primary' onClick={() => dispatch({ type: 'increment' })}>
+					+
+				</Button>
+			</Space>
+
+			<Divider style={{ margin: '16px 0' }} />
+
+			<Space size='middle' wrap>
+				<Button onClick={() => dispatch({ type: 'reset' })}>重置</Button>
+				<Button
+					type='primary'
+					onClick={() => dispatch({ type: 'set', payload: 100 })}>
+					增加到100
+				</Button>
+			</Space>
+		</Card>
 	)
 }
