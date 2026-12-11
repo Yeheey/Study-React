@@ -21,4 +21,14 @@ config.resolver.nodeModulesPaths = [
 //    嵌在自己 node_modules 里的包，关掉逐级查找会直接报 "Unable to resolve module"。
 //    重复 react 的隐患由 nodeModulesPaths 的顺序控制即可。
 
+// 4. 路径别名：@ 指向本包 src（和 tsconfig.json 里的 paths 保持一致）
+//    mobile 走的是 Expo + Metro，不是 Vite，所以别名要在这里接一次
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+	if (moduleName.startsWith('@/')) {
+		const target = path.join(projectRoot, 'src', moduleName.slice(2))
+		return context.resolveRequest(context, target, platform)
+	}
+	return context.resolveRequest(context, moduleName, platform)
+}
+
 module.exports = config

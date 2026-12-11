@@ -1,25 +1,25 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
-import Day1 from './day1/Day1'
-import Day2 from './day2/Day2'
-import Day3 from './day3/Day3'
-import Day4 from './day4/Day4'
-import Login from './day4/Login'
-import Article from './day4/Article'
-import Day5 from './day5/Day5'
-import Day6 from './day6/Day6'
-import Day7 from './day7/Day7'
-import Day8 from './day8/Day8'
-import Day9 from './day9/Day9'
-import Day10 from './day10/Day10'
-import Day11 from './day11/Day11'
-import Details from './day11/Details'
-import Father from './day11/Father'
-import Day12 from './day12/Day12'
-import Day13 from './day13/Day13'
+import Day1 from '@/day1/Day1'
+import Day2 from '@/day2/Day2'
+import Day3 from '@/day3/Day3'
+import Day4 from '@/day4/Day4'
+import Login from '@/day4/Login'
+import Article from '@/day4/Article'
+import Day5 from '@/day5/Day5'
+import Day6 from '@/day6/Day6'
+import Day7 from '@/day7/Day7'
+import Day8 from '@/day8/Day8'
+import Day9 from '@/day9/Day9'
+import Day10 from '@/day10/Day10'
+import Day11 from '@/day11/Day11'
+import Details from '@/day11/Details'
+import Father from '@/day11/Father'
+import Day12 from '@/day12/Day12'
+import Day13 from '@/day13/Day13'
 
 // 懒加载：首次访问首页时才加载 Home 的代码
-const Home = lazy(() => import('./Home'))
+const Home = lazy(() => import('@/Home'))
 
 const router = createBrowserRouter([
 	{

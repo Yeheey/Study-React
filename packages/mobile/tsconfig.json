@@ -9,6 +9,9 @@
     "paths": {
       "study-react-shared": [
         "../shared/src/index.ts"
+      ],
+      "@/*": [
+        "./src/*"
       ]
     }
   },

@@ -89,6 +89,38 @@ import { formatDate, useCounter, type Channel } from 'study-react-shared'
 
 共享包直接以 TS 源码被引用（`package.json` 的 `main` 指向 `src/index.ts`），不需要先 build 一次。Vite 端靠 `optimizeDeps.exclude` 让它走源码编译，Metro 端靠 `metro.config.js` 里的 `watchFolders` + `nodeModulesPaths` 找到它。
 
+## 路径别名（两个包都有）
+
+两个包都配了 `@` 指向各自 `src`，`import Home from '@/pages/Home'` 这种写法可以直接用。约定是 **TS 管类型、打包器管解析**，两边必须各配一次、映射保持一致：
+
+| 包 | TS 声明 | 打包器解析 |
+| --- | --- | --- |
+| `web` | `tsconfig.app.json` 的 `paths` | `vite.config.ts` 的 `resolve.alias` |
+| `mobile` | `tsconfig.json` 的 `paths` | `metro.config.js` 的 `resolver.resolveRequest` |
+
+- 只改 tsconfig 的话，编辑器不报错，但 `vite build` / Expo 启动会报 `Failed to resolve import '@/xxx'`，因为 TS 的 `paths` 只影响类型检查，不参与打包
+- 别再写 `baseUrl`：本仓库 web 包用 TypeScript 7，`baseUrl` 已被移除，`paths` 里要写相对路径（`"./src/*"` 而不是 `"src/*"`），否则报 `TS5102 / TS5090`
+- 共享包不用写别名，装成 workspace 依赖后直接 `import { fetchChannels } from 'study-react-shared'`
+
+## 依赖怎么分层
+
+原则：**两个包都要用的提升到 `shared`，只有一个包用的留在自己包里，UI 组件库一律不进 shared**（`antd` 是 React DOM 的，`antd-mobile` 是 RN / H5 的，混在一起迟早出事）。
+
+| 位置 | 装了什么 | 为什么放这 |
+| --- | --- | --- |
+| `shared` 的 `dependencies` | `react`、`react-dom`、`react-router-dom` | 两个包都用，只声明一次，npm 会被提升到根 `node_modules`，全仓库只有一份 |
+| `shared` 的 `devDependencies` | `@types/react`、`@types/react-dom`、`typescript@7` | 类型和编译器也是公共的 |
+| `web` | `antd`（UI）、`@reduxjs/toolkit`、`react-redux`、`redux`、`zustand`、`classnames`、`web-vitals`、`sass`、`source-map-explorer` | web 专属：UI 库 + 状态管理 demo + 构建分析 |
+| `mobile` | `antd-mobile`（UI）、`expo`、`react-native`、`react-native-web`、`@expo/metro-runtime`、`typescript@6` | mobile 专属：Expo 那套运行时 |
+| 根 `package.json` | `typescript@7`、`@types/node` | 根上跑脚本用；不放业务依赖 |
+
+几个必须知道的点：
+
+- **提升后本地不会再有副本周**：`packages/web/node_modules/react`、`packages/mobile/node_modules/react` 都是空的，只有根 `node_modules/react`，靠 Node 逐级向上查找 + Metro 的 `nodeModulesPaths` 已包含根目录来命中。`npm ls react` 里全是 `deduped` 就说明只有一份
+- **`typescript` 故意没合并**：web 用 7.x，`mobile` 锁 `~6.0.3`（Expo 58 的模板版本），强行统一会踩 Expo 的类型/编译兼容问题
+- **`axios` 已删**：全仓库没有一处 `import axios`，请求都是 `fetch`（web 走 `/api` 代理，mobile 直连），原来在根和 web 里各声明了一遍属于冗余
+- 新增公共依赖时放进 `shared` 的 `dependencies`，然后在根目录 `npm install` 一次即可，两个包都能直接 `import`
+
 ## 网页端说明
 
 - 入口 `packages/web/index.html` → `src/index.tsx`
@@ -118,9 +150,9 @@ import { formatDate, useCounter, type Channel } from 'study-react-shared'
 
 ### 依赖说明
 
-- `antd-mobile@5` 只装在 `packages/mobile`，`packages/web` 里没有
+- `antd-mobile@5` 只装在 `packages/mobile`，`packages/web` 里没有；`antd@6` 只在 `packages/web`，两边互不引用
 - web 模式靠 `react-dom` + `react-native-web` + `@expo/metro-runtime` 把 RN 的 `View`/`Text` 编译成 DOM（Expo 的机制），所以 `expo` 和 `react-native` 这两个包仍然保留，但业务代码里不用写 RN 组件
-- `packages/mobile` 的 `react` 固定成 `19.3.1`（和 web 一致），因为 `antd-mobile` 的 peer 里带 `react-dom`，两边 react 版本不一致时 npm 会报 `ERESOLVE`
+- `react` / `react-dom` 现在由 `shared` 统一声明（`19.3.1`），两个包都不再各自写版本，天然不会出现"两边 react 版本不一致导致 `antd-mobile` 的 peer 报 `ERESOLVE`"的问题；`npm ls react` 里只有一份、全是 `deduped`
 - `metro.config.js` 里**不要**设 `resolver.disableHierarchicalLookup = true`。`antd-mobile` 把 `@react-spring/web`、`staged-components` 这类依赖嵌在自己的 `node_modules` 下，关掉逐级查找会直接报 `Unable to resolve module`
 - 页面没写 `width: 100%` 时会被压成很窄一条：Expo web 的 `#root` 是 `display: flex; flex-direction: row`，根节点不加宽度就不会撑满，现在两个页面都用 `width: 100%` + `maxWidth: 520` 居中
 

@@ -14,7 +14,12 @@
 		"noEmit": true,
 		"jsx": "react-jsx",
 		"strict": true,
-		"noFallthroughCasesInSwitch": true
+		"noFallthroughCasesInSwitch": true,
+		// 路径别名：@ 指向 src（TS7 已移除 baseUrl，路径直接写相对的），
+		// vite 侧在 vite.config.ts 的 resolve.alias 里做同样映射
+		"paths": {
+			"@/*": ["./src/*"]
+		}
 	},
 	"include": ["src"]
 }

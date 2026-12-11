@@ -1,5 +1,6 @@
 import { defineConfig, searchForWorkspaceRoot } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath, URL } from 'node:url'
 
 // react / react-dom 通过 CDN 的 ESM 构建加载，不打进 bundle
 const cdnMap: Record<string, string> = {
@@ -11,6 +12,12 @@ const cdnMap: Record<string, string> = {
 }
 
 export default defineConfig({
+	// 路径别名：@ 指向 src，和 tsconfig.app.json 里的 paths 保持一致
+	resolve: {
+		alias: {
+			'@': fileURLToPath(new URL('./src', import.meta.url))
+		}
+	},
 	plugins: [
 		react(),
 		{

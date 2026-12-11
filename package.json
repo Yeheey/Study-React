@@ -16,6 +16,7 @@
 		"build": "npm run build --workspace study-react-web"
 	},
 	"devDependencies": {
+		"@types/node": "^26.6.12",
 		"typescript": "^7.0.2"
 	}
 }
