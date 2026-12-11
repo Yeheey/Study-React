@@ -3,11 +3,23 @@ import { Card, Button, Space, Typography, Divider } from 'antd'
 
 const { Text } = Typography
 
+// 状态类型
+interface State {
+	count: number
+}
+
+// action 类型：用联合类型把每种 action 的形态都列出来，payload 只有 set 才有
+type Action =
+	| { type: 'increment' }
+	| { type: 'decrement' }
+	| { type: 'reset' }
+	| { type: 'set'; payload: number }
+
 // 初始状态
-const initialState = { count: 0 }
+const initialState: State = { count: 0 }
 
 // reducer：根据 action.type 返回不同的新状态
-function reducer(state, action) {
+function reducer(state: State, action: Action): State {
 	switch (action.type) {
 		case 'increment':
 			return { count: state.count + 1 }

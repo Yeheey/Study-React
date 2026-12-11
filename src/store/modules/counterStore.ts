@@ -1,13 +1,19 @@
-import { createSlice } from '@reduxjs/toolkit'
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 
 /* createSlice:自动生成 action type、action 函数、reducer。 */
+export interface CounterState {
+	count: number
+}
+
+const initialState: CounterState = {
+	count: 0
+}
+
 const counterSlice = createSlice({
 	// 模块名字，会作为 action type 的前缀。
 	name: 'counter',
 	// 初始化默认值
-	initialState: {
-		count: 0
-	},
+	initialState,
 	// 写状态修改的方法：[同步方法，可直接修改]
 	reducers: {
 		increment: state => {
@@ -17,7 +23,7 @@ const counterSlice = createSlice({
 		decrement: state => {
 			state.count--
 		},
-		addToNum(state, action) {
+		addToNum(state, action: PayloadAction<number>) {
 			state.count = action.payload
 		}
 	}

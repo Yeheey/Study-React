@@ -3,16 +3,17 @@ import { Card, Button, Space, Typography, Divider, Tag } from 'antd'
 import { increment, decrement, addToNum } from '../store/modules/counterStore'
 import { fetchChannelList } from '../store/modules/channelStore'
 import { useEffect } from 'react'
+import type { RootState, AppDispatch } from '../store'
 
 const { Text } = Typography
 
 export default function Day3() {
-	// 读取模块中的状态
-	const count = useSelector(state => state.counter.count)
-	const channelList = useSelector(state => state.channel.channelList)
+	// 读取模块中的状态（给 useSelector 传入 RootState 类型，state 就有提示了）
+	const count = useSelector((state: RootState) => state.counter.count)
+	const channelList = useSelector((state: RootState) => state.channel.channelList)
 
 	// 修改模块中的数据
-	const dispatch = useDispatch()
+	const dispatch = useDispatch<AppDispatch>()
 	// useEffect 触发异步请求
 	useEffect(() => {
 		dispatch(fetchChannelList())

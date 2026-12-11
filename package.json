@@ -15,7 +15,8 @@
 		"redux": "^5.0.1",
 		"sass": "^1.109.0",
 		"source-map-explorer": "^2.5.3",
-		"web-vitals": "^6.2.3"
+		"web-vitals": "^6.2.3",
+		"zustand": "^5.1.0"
 	},
 	"devDependencies": {
 		"@types/node": "^26.6.11",

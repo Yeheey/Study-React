@@ -5,29 +5,31 @@ import Son2 from './Son2'
 
 import A from './A'
 import B from './B'
+import type { Channel } from '../store/modules/channelStore'
 
 const { Title, Text } = Typography
 
 const msg = 'Hello, I am Father'
-export const MsgContext = createContext(msg) // 创建一个Context对象
+export const MsgContext = createContext<string>(msg) // 创建一个Context对象
 
-const URL = 'http://geek.itheima.net/v1_0/channels'
+// 走 vite 的 /api 代理转发到 http://geek.itheima.net，避免浏览器跨域
+const URL = '/api/v1_0/channels'
 
 /* 组件通信 */
 export default function Day2() {
-	const [count, setCount] = useState(0)
-	const getMsg = msg => {
+	const [count, setCount] = useState<number>(0)
+	const getMsg = (msg: string) => {
 		console.log('父组件接收到子组件的消息:', msg)
 	}
 
 	// 创建一个状态数据
-	const [list, setList] = useState([])
+	const [list, setList] = useState<Channel[]>([])
 	useEffect(() => {
 		console.log('useEffect执行了')
 		// 额外的操作 获取频道列表
 		async function getList() {
 			const res = await fetch(URL)
-			const jsonResult = await res.json()
+			const jsonResult = (await res.json()) as { data: { channels: Channel[] } }
 			console.log(jsonResult)
 			setList(jsonResult.data.channels)
 		}

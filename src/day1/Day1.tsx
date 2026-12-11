@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent, type ReactNode } from 'react'
 import classNames from 'classnames'
 import {
 	Card,
@@ -13,19 +13,19 @@ import {
 const { Title, Text, Paragraph } = Typography
 
 const count1 = 1000
-const list = [
+const list: { id: number; name: string }[] = [
 	{ id: 1001, name: 'jack' },
 	{ id: 1002, name: 'rose' },
 	{ id: 1003, name: 'tom' }
 ]
 const isLogin = true
 
-function getMessage() {
+function getMessage(): string {
 	return 'this is message'
 }
 
-const articleType = 1 // 文章类型
-function getArticleType() {
+const articleType: number = 1 // 文章类型
+function getArticleType(): ReactNode {
 	switch (articleType) {
 		case 1:
 			return <Tag color='blue'>前端</Tag>
@@ -38,7 +38,7 @@ function getArticleType() {
 	}
 }
 // 事件绑定
-const handleClick = (e, name) => {
+const handleClick = (e: MouseEvent<HTMLElement>, name: string) => {
 	alert('点击了按钮')
 	console.log('event事件', e) // 事件对象
 	console.log('name', name)
@@ -58,21 +58,25 @@ const style = {
 	fontSize: '30px'
 }
 
+interface Form {
+	username: string
+}
+
 export default function Day1() {
 	// useState是一个hook函数，返回一个数组，数组中有两个元素，第一个是状态值，第二个是修改状态值的方法
 	// 实现一个计数器
 	// count是状态值，setCount是修改状态值的方法，useState(0)表示初始值为0
-	const [count, setCount] = useState(0)
+	const [count, setCount] = useState<number>(0)
 	const handleAdd = () => {
 		// 实现新值替换旧值 引发视图更新
 		setCount(count + 1)
 	}
 
 	// 修改对象状态属性
-	const [form, setForm] = useState({
+	const [form, setForm] = useState<Form>({
 		username: 'jack'
 	})
-	const handleChange = e => {
+	const handleChange = (_e: MouseEvent<HTMLElement>) => {
 		// error
 		// form.username = 'kitty';
 		// correct
@@ -185,9 +189,7 @@ export default function Day1() {
 					<Tag color='blue'>12</Tag> 样式控制
 					<Space wrap style={{ marginTop: 8 }}>
 						<span style={style}>行内样式控制</span>
-						<span style={{ color: 'blue', fontSize: '20px' }}>
-							行内样式控制
-						</span>
+						<span style={{ color: 'blue', fontSize: '20px' }}>行内样式控制</span>
 						<span className='foo'>类名样式控制</span>
 					</Space>
 				</div>

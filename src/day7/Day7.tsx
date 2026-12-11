@@ -6,9 +6,9 @@ const { Text } = Typography
 
 export default function Day7() {
 	// 父组件自己的状态，变化只影响父组件
-	const [count, setCount] = useState(0)
+	const [count, setCount] = useState<number>(0)
 	// 会作为 props 传给 Son
-	const [name, setName] = useState('张三')
+	const [name, setName] = useState<string>('张三')
 
 	return (
 		<Card

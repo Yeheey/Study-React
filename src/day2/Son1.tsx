@@ -2,7 +2,12 @@ import { Card, Button, Typography, Tag } from 'antd'
 
 const { Text } = Typography
 
-export default function Son1({ count, onGetMsg1 }) {
+interface Son1Props {
+	count: number
+	onGetMsg1: (msg: string) => void
+}
+
+export default function Son1({ count, onGetMsg1 }: Son1Props) {
 	const sonMsg = 'Hello, I am Son1'
 	return (
 		<Card size='small' title='Son1' style={{ width: 240 }}>
