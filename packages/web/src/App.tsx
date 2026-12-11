@@ -16,6 +16,7 @@ import Day11 from './day11/Day11'
 import Details from './day11/Details'
 import Father from './day11/Father'
 import Day12 from './day12/Day12'
+import Day13 from './day13/Day13'
 
 // 懒加载：首次访问首页时才加载 Home 的代码
 const Home = lazy(() => import('./Home'))
@@ -45,7 +46,8 @@ const router = createBrowserRouter([
 	{ path: '/day11', element: <Day11 /> },
 	{ path: '/day11/details', element: <Details /> },
 	{ path: '/day11/father', element: <Father /> },
-	{ path: '/day12', element: <Day12 /> }
+	{ path: '/day12', element: <Day12 /> },
+	{ path: '/day13', element: <Day13 /> }
 ])
 
 export default function App() {

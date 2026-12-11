@@ -1,0 +1,13 @@
+{
+	"expo": {
+		"name": "study-react-mobile",
+		"slug": "study-react-mobile",
+		"version": "1.0.0",
+		"userInterfaceStyle": "light",
+		"platforms": ["web"],
+		"web": {
+			"bundler": "metro",
+			"favicon": "./assets/favicon.png"
+		}
+	}
+}

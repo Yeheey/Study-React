@@ -2,36 +2,20 @@
 	"name": "study-react",
 	"version": "0.1.0",
 	"private": true,
-	"type": "module",
-	"dependencies": {
-		"@reduxjs/toolkit": "^2.16.0",
-		"antd": "^6.7.3",
-		"axios": "^1.22.0",
-		"classnames": "^2.5.1",
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1",
-		"react-redux": "^9.3.1",
-		"react-router-dom": "^7.18.7",
-		"redux": "^5.0.1",
-		"sass": "^1.109.0",
-		"source-map-explorer": "^2.5.3",
-		"web-vitals": "^6.2.3",
-		"zustand": "^5.1.0"
+	"description": "React 学习 Monorepo：web（React + antd）+ mobile（H5：antd-mobile + react-router）+ shared（共享类型/工具/hooks）",
+	"workspaces": [
+		"packages/*"
+	],
+	"scripts": {
+		"web": "npm run dev --workspace study-react-web",
+		"web:build": "npm run build --workspace study-react-web",
+		"web:preview": "npm run preview --workspace study-react-web",
+		"mobile": "npm run start --workspace study-react-mobile",
+		"mobile:build": "npm run build --workspace study-react-mobile",
+		"typecheck": "npm run typecheck --workspaces --if-present",
+		"build": "npm run build --workspace study-react-web"
 	},
 	"devDependencies": {
-		"@types/node": "^26.6.11",
-		"@types/react": "^19.3.3",
-		"@types/react-dom": "^19.3.0",
-		"@vitejs/plugin-react": "^5.1.2",
-		"typescript": "^7.0.2",
-		"vite": "^7.2.7"
-	},
-	"scripts": {
-		"dev": "vite",
-		"start": "vite",
-		"typecheck": "tsc -b",
-		"build": "tsc -b && vite build",
-		"preview": "vite preview",
-		"analyze": "source-map-explorer dist/assets/*.js --no-border-checks"
+		"typescript": "^7.0.2"
 	}
 }

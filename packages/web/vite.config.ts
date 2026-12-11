@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, searchForWorkspaceRoot } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // react / react-dom 通过 CDN 的 ESM 构建加载，不打进 bundle
@@ -42,7 +42,8 @@ export default defineConfig({
 			'web-vitals'
 		],
 		// Vite 预打包器只从这里接收真正的 external 列表
-		exclude: Object.keys(cdnMap)
+		// 共享包是 TS 源码，直接交给 Vite 编译，不预打包
+		exclude: [...Object.keys(cdnMap), 'study-react-shared']
 	},
 	build: {
 		sourcemap: true, // 开启生成 source map
@@ -56,6 +57,10 @@ export default defineConfig({
 	server: {
 		port: 5173,
 		open: '/day1',
+		// Monorepo 下要允许访问仓库根目录，否则 ../../packages/shared 里的源码读不到
+		fs: {
+			allow: [searchForWorkspaceRoot(process.cwd())]
+		},
 		proxy: {
 			'/api': {
 				target: 'http://geek.itheima.net',
