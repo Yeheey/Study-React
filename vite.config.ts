@@ -1,8 +1,58 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+// react / react-dom 通过 CDN 的 ESM 构建加载，不打进 bundle
+const cdnMap: Record<string, string> = {
+	react: 'https://esm.sh/react@19.3.1',
+	'react-dom': 'https://esm.sh/react-dom@19.3.1',
+	'react-dom/client': 'https://esm.sh/react-dom@19.3.1/client',
+	'react/jsx-runtime': 'https://esm.sh/react@19.3.1/jsx-runtime',
+	'react/jsx-dev-runtime': 'https://esm.sh/react@19.3.1/jsx-dev-runtime'
+}
+
 export default defineConfig({
-	plugins: [react()],
+	plugins: [
+		react(),
+		{
+			// dev 模式下把 react 相关模块重写到 CDN，跳过 esbuild 预打包
+			name: 'react-cdn',
+			apply: 'serve',
+			enforce: 'pre',
+			configResolved(config) {
+				// @vitejs/plugin-react 会自动加入 react 预打包入口，这里移除它们
+				config.optimizeDeps.include = (config.optimizeDeps.include ?? []).filter(
+					dep => !cdnMap[dep]
+				)
+			},
+			resolveId(source) {
+				if (cdnMap[source]) return cdnMap[source]
+			}
+		}
+	],
+	optimizeDeps: {
+		// 只预打包业务依赖，React 相关包统一交给 CDN
+		noDiscovery: true,
+		include: [
+			'@reduxjs/toolkit',
+			'antd',
+			'classnames',
+			'react-redux',
+			'react-router-dom',
+			'redux',
+			'web-vitals'
+		],
+		// Vite 预打包器只从这里接收真正的 external 列表
+		exclude: Object.keys(cdnMap)
+	},
+	build: {
+		sourcemap: true, // 开启生成 source map
+		rollupOptions: {
+			external: Object.keys(cdnMap),
+			output: {
+				paths: cdnMap
+			}
+		}
+	},
 	server: {
 		port: 5173,
 		open: '/day1',

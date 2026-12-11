@@ -1,0 +1,38 @@
+import { useState, useMemo } from 'react'
+import { Button } from 'antd'
+
+// 计算斐波那契数列前 n 项之和：0、1、1、2、3、5、8……
+function fibSum(n) {
+	console.log('fibSum计算执行了')
+	if (n < 3) {
+		return 1
+	}
+	return fibSum(n - 2) + fibSum(n - 1)
+}
+
+export default function Day6() {
+	const [num1, setNum1] = useState(0)
+
+	// 只有 num1 变化时才重新计算，count 变化会直接复用上次的结果
+	const result = useMemo(() => {
+		console.log('useMemo')
+		return fibSum(num1)
+	}, [num1])
+
+	const [num2, setNum2] = useState(0)
+	console.log('组件重新渲染了')
+
+	return (
+		<div>
+			<h3>Day6. useMemo 缓存斐波那契求和</h3>
+
+			<Button type='primary' onClick={() => setNum1(num1 + 1)}>
+				num1: {num1}
+			</Button>
+
+			<Button onClick={() => setNum2(num2 + 1)}>num2: {num2}</Button>
+
+			<div>结果是：{result}</div>
+		</div>
+	)
+}
